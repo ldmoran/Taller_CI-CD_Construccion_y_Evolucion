@@ -1,4 +1,8 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { manejarErrorBD } from '../common/db-errors';
@@ -22,8 +26,11 @@ export class UsuarioRolService {
   ) {}
 
   async asignar(dto: CreateUsuarioRolDto) {
-    const usuario = await this.usuarioRepository.findOneBy({ id_usuario: dto.id_usuario });
-    if (!usuario) throw new NotFoundException(`Usuario ${dto.id_usuario} no encontrado`);
+    const usuario = await this.usuarioRepository.findOneBy({
+      id_usuario: dto.id_usuario,
+    });
+    if (!usuario)
+      throw new NotFoundException(`Usuario ${dto.id_usuario} no encontrado`);
     const rol = await this.rolRepository.findOneBy({ id_rol: dto.id_rol });
     if (!rol) throw new NotFoundException(`Rol ${dto.id_rol} no encontrado`);
 
@@ -34,7 +41,9 @@ export class UsuarioRolService {
     if (existente) throw new ConflictException(MENSAJE_DUPLICADO);
 
     try {
-      return await this.usuarioRolRepository.save(this.usuarioRolRepository.create(dto));
+      return await this.usuarioRolRepository.save(
+        this.usuarioRolRepository.create(dto),
+      );
     } catch (error) {
       manejarErrorBD(error, MENSAJE_DUPLICADO);
     }
@@ -47,8 +56,11 @@ export class UsuarioRolService {
   }
 
   async findOne(id: string) {
-    const asignacion = await this.usuarioRolRepository.findOneBy({ id_usuario_rol: id });
-    if (!asignacion) throw new NotFoundException(`Asignación ${id} no encontrada`);
+    const asignacion = await this.usuarioRolRepository.findOneBy({
+      id_usuario_rol: id,
+    });
+    if (!asignacion)
+      throw new NotFoundException(`Asignación ${id} no encontrada`);
     return asignacion;
   }
 

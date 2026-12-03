@@ -13,8 +13,9 @@ const MENSAJE_DUPLICADO =
   'El username ya existe o la persona ya tiene un usuario asociado';
 
 function sinHash(usuario: Usuario): Omit<Usuario, 'password_hash'> {
-  const { password_hash, ...resto } = usuario;
-  return resto;
+  const copia: Partial<Usuario> = { ...usuario };
+  delete copia.password_hash;
+  return copia as Omit<Usuario, 'password_hash'>;
 }
 
 @Injectable()

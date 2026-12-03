@@ -11,7 +11,13 @@ type Mock = jest.Mock<(...args: any[]) => any>;
 
 describe('UsuarioRolService', () => {
   let service: UsuarioRolService;
-  let urRepo: { create: Mock; save: Mock; find: Mock; findOneBy: Mock; remove: Mock };
+  let urRepo: {
+    create: Mock;
+    save: Mock;
+    find: Mock;
+    findOneBy: Mock;
+    remove: Mock;
+  };
   let usuarioRepo: { findOneBy: Mock };
   let rolRepo: { findOneBy: Mock };
 
@@ -93,17 +99,21 @@ describe('UsuarioRolService', () => {
   it('A06: filtra las asignaciones por usuario', async () => {
     urRepo.find.mockResolvedValue([asignacion]);
     await service.findAll(idUsuario);
-    expect(urRepo.find).toHaveBeenCalledWith({ where: { id_usuario: idUsuario } });
+    expect(urRepo.find).toHaveBeenCalledWith({
+      where: { id_usuario: idUsuario },
+    });
   });
 
   it('A07: rechaza un ID de asignación que no existe', async () => {
     urRepo.findOneBy.mockResolvedValue(null);
-    await expect(service.findOne(idInexistente)).rejects.toThrow(NotFoundException);
+    await expect(service.findOne(idInexistente)).rejects.toThrow(
+      NotFoundException,
+    );
   });
 
   it('A08: desactiva una asignación existente', async () => {
     urRepo.findOneBy.mockResolvedValue({ ...asignacion });
-    urRepo.save.mockImplementation(async (a: any) => a);
+    urRepo.save.mockImplementation((a: object) => Promise.resolve(a));
     const resultado = await service.update(idAsignacion, { estado: false });
     expect(resultado.estado).toBe(false);
   });
@@ -113,12 +123,16 @@ describe('UsuarioRolService', () => {
     urRepo.remove.mockResolvedValue(asignacion);
     const resultado = await service.revocar(idAsignacion);
     expect(urRepo.remove).toHaveBeenCalledWith(asignacion);
-    expect(resultado).toEqual({ mensaje: `Asignación ${idAsignacion} revocada` });
+    expect(resultado).toEqual({
+      mensaje: `Asignación ${idAsignacion} revocada`,
+    });
   });
 
   it('A10: no revoca si la asignación no existe', async () => {
     urRepo.findOneBy.mockResolvedValue(null);
-    await expect(service.revocar(idInexistente)).rejects.toThrow(NotFoundException);
+    await expect(service.revocar(idInexistente)).rejects.toThrow(
+      NotFoundException,
+    );
     expect(urRepo.remove).not.toHaveBeenCalled();
   });
 });

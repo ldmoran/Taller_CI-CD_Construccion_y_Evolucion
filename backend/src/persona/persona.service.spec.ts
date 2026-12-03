@@ -76,7 +76,9 @@ describe('PersonaService', () => {
     repo.create.mockReturnValue(personaEjemplo);
     repo.save.mockRejectedValue(new Error('identificacion duplicada'));
     // ACT + ASSERT
-    await expect(service.create(dto)).rejects.toThrow('identificacion duplicada');
+    await expect(service.create(dto)).rejects.toThrow(
+      'identificacion duplicada',
+    );
     expect(repo.create).toHaveBeenCalledWith(dto);
     expect(repo.save).toHaveBeenCalledTimes(1);
   });

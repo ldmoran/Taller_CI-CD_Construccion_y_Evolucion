@@ -6,9 +6,13 @@ import { QueryFailedError } from 'typeorm';
  * 23505 (valor duplicado) y 23503 (clave foránea) pasan a 409 Conflict.
  * Cualquier otro error se vuelve a lanzar sin cambios.
  */
-export function manejarErrorBD(error: unknown, mensajeDuplicado: string): never {
+export function manejarErrorBD(
+  error: unknown,
+  mensajeDuplicado: string,
+): never {
   if (error instanceof QueryFailedError) {
-    const codigo = (error as { driverError?: { code?: string } }).driverError?.code;
+    const codigo = (error as { driverError?: { code?: string } }).driverError
+      ?.code;
     if (codigo === '23505') throw new ConflictException(mensajeDuplicado);
     if (codigo === '23503') {
       throw new ConflictException(

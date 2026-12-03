@@ -23,7 +23,10 @@ export class UsuarioRolController {
   }
 
   @Get()
-  findAll(@Query('id_usuario', new ParseUUIDPipe({ optional: true })) idUsuario?: string) {
+  findAll(
+    @Query('id_usuario', new ParseUUIDPipe({ optional: true }))
+    idUsuario?: string,
+  ) {
     return this.usuarioRolService.findAll(idUsuario);
   }
 
@@ -33,7 +36,10 @@ export class UsuarioRolController {
   }
 
   @Patch(':id')
-  update(@Param('id', ParseUUIDPipe) id: string, @Body() dto: UpdateUsuarioRolDto) {
+  update(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateUsuarioRolDto,
+  ) {
     return this.usuarioRolService.update(id, dto);
   }
 
