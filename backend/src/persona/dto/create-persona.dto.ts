@@ -1,4 +1,5 @@
 import {
+  IsBoolean,
   IsEmail,
   IsNotEmpty,
   IsOptional,
@@ -30,4 +31,8 @@ export class CreatePersonaDto {
   @IsString()
   @MaxLength(20)
   telefono?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  estado?: boolean;
 }
