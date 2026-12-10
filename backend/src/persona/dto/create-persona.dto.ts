@@ -1,4 +1,11 @@
-import { IsEmail, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
+import {
+  IsBoolean,
+  IsEmail,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  MaxLength,
+} from 'class-validator';
 
 export class CreatePersonaDto {
   @IsString()
@@ -24,4 +31,8 @@ export class CreatePersonaDto {
   @IsString()
   @MaxLength(20)
   telefono?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  estado?: boolean;
 }
