@@ -89,7 +89,7 @@ describe('PersonaService', () => {
     // ACT
     const resultado = await service.findAll();
     // ASSERT
-    expect(repo.find).toHaveBeenCalledTimes(2);
+    expect(repo.find).toHaveBeenCalledTimes(1);
     expect(resultado).toEqual([personaEjemplo]);
   });
 
