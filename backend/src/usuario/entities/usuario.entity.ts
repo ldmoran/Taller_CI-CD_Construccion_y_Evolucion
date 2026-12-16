@@ -23,6 +23,9 @@ export class Usuario {
   @Column({ default: true })
   estado: boolean;
 
+  @Column({ default: false })
+  correo_verificado: boolean;
+
   @CreateDateColumn({ type: 'timestamp' })
   fecha_creacion: Date;
 }
