@@ -94,8 +94,6 @@ jobs:
         working-directory: backend
     env:
       POSTGRES_PASSWORD: ${{ secrets.DB_TEST_PASSWORD }}
-      JWT_SECRET: ci_jwt_exclusivo_para_pruebas_2026
-      OTP_PEPPER: ci_otp_exclusivo_para_pruebas_2026
       DB_HOST: 127.0.0.1
       DB_PORT: '5433'
       DB_USER: biblioteca
@@ -124,7 +122,11 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - name: Instalar dependencias
-        run: npm ci
+        run: npm ci --ignore-scripts
+      - name: Generar secretos efimeros de prueba
+        run: |
+          echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          echo "OTP_PEPPER=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
       - name: Preparar base de autenticacion
         run: |
           if ! command -v psql >/dev/null 2>&1; then

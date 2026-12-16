@@ -8,6 +8,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import { compare, hash } from 'bcryptjs';
+import { randomUUID } from 'node:crypto';
 import { DataSource, Repository } from 'typeorm';
 import { Persona } from '../persona/entities/persona.entity';
 import { Usuario } from '../usuario/entities/usuario.entity';
@@ -22,6 +23,8 @@ import { MailService } from './mail.service';
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
+  // Hash descartable generado al primer login: iguala el tiempo de respuesta sin guardar ningun hash en el codigo.
+  private hashDeReserva?: Promise<string>;
   constructor(
     private readonly db: DataSource,
     @InjectRepository(Usuario) private readonly usuarios: Repository<Usuario>,
@@ -212,8 +215,8 @@ export class AuthService {
       .where('u.username = :username', { username: dto.username })
       .getOne();
     // Mismo mensaje y mismo trabajo de bcrypt exista o no el usuario, para no revelar cuentas.
-    const hashDeReserva =
-      '$2a$12$C6UzMDM.H6dfI/f/IKcEeO5G4g3PpZ3GhYCJ0mXcQo9qN8zq5dIZy';
+    this.hashDeReserva ??= hash(randomUUID(), 12);
+    const hashDeReserva = await this.hashDeReserva;
     const coincide = await compare(
       dto.password,
       usuario?.password_hash ?? hashDeReserva,
